@@ -1,13 +1,13 @@
-cd ~/camera/hik_camera_ws_v2
-unzip -o ~/下载/demo_window_update.zip         # 换成压缩包的实际路径
-cd hik_camera_ws
-source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install --packages-select hik_camera_driver
-
-ros2 run hik_camera_driver demo_window.sh open     # 打开：没加载就加载；按过 q 就重新打开
-ros2 run hik_camera_driver demo_window.sh close    # 关闭窗口，组件保留（再 open 很快）
-ros2 run hik_camera_driver demo_window.sh unload   # 彻底卸载（正式采集前推荐）
-ros2 run hik_camera_driver demo_window.sh status   # 查看当前加载了几个
+cd /home/imitation/Pi-0.5/openpi
+echo "== 1. 实验室有没有改过 openpi"; git status --short | head -30; git log --oneline -5
+echo "== 2. 训练配置里出现过哪些数据集"; grep -n "repo_id" src/openpi/training/config.py | head -40
+echo "== 3. 有没有和 piper 相关的自定义代码"; grep -rli "piper" src examples scripts 2>/dev/null | head
+echo "== 4. 自带的转换示例"; ls examples/*/convert*.py
+echo "== 5. openpi 环境里的 lerobot 版本"; .venv/bin/python -c "import importlib.metadata as m; print(m.version('lerobot'))"
+echo "== 6. 机器上已有的 LeRobot 数据集"; echo "HF_LEROBOT_HOME=$HF_LEROBOT_HOME"; ls ~/.cache/huggingface/lerobot/* 2>/dev/null | head -30
+find /home/imitation -path "*/meta/info.json" -not -path "*/.venv/*" 2>/dev/null | head
+echo "== 7. 采集数据有多少"; find /home/imitation/clean_hmi/Data -name "*.hdf5" | wc -l; ls /home/imitation/clean_hmi/Data
+echo "== 8. 磁盘空间"; df -h /home
 
 import h5py, sys
 with h5py.File(sys.argv[1], "r") as f:
