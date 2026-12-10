@@ -8,3 +8,8 @@ ros2 run hik_camera_driver demo_window.sh open     # 打开：没加载就加载
 ros2 run hik_camera_driver demo_window.sh close    # 关闭窗口，组件保留（再 open 很快）
 ros2 run hik_camera_driver demo_window.sh unload   # 彻底卸载（正式采集前推荐）
 ros2 run hik_camera_driver demo_window.sh status   # 查看当前加载了几个
+
+import h5py, sys
+with h5py.File(sys.argv[1], "r") as f:
+    f.visititems(lambda name, obj: print(name, getattr(obj, "shape", ""), getattr(obj, "dtype", "")))
+    print("attrs:", dict(f.attrs))
