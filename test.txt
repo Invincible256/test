@@ -9,6 +9,8 @@ find /home/imitation -path "*/meta/info.json" -not -path "*/.venv/*" 2>/dev/null
 echo "== 7. 采集数据有多少"; find /home/imitation/clean_hmi/Data -name "*.hdf5" | wc -l; ls /home/imitation/clean_hmi/Data
 echo "== 8. 磁盘空间"; df -h /home
 
+/home/imitation/Pi-0.5/openpi/.venv/bin/python check_episode.py /home/imitation/clean_hmi/Data/20261210_205528/episode_003.hdf5
+
 import h5py, sys
 with h5py.File(sys.argv[1], "r") as f:
     f.visititems(lambda name, obj: print(name, getattr(obj, "shape", ""), getattr(obj, "dtype", "")))
