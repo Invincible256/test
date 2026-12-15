@@ -15,3 +15,6 @@ cd ~/camera/data
 cd ~/camera/data
 /home/imitation/A2A/A2A_Flow_Matching/.venv/bin/python view_zarr.py /home/imitation/A2A/A2A_Flow_Matching/datasets/real_20261210_movep_20hz.zarr
 /home/imitation/A2A/A2A_Flow_Matching/.venv/bin/python -c "import zarr; print(zarr.__version__)"
+
+cd ~/camera/data
+/home/imitation/A2A/A2A_Flow_Matching/.venv/bin/python split_zarr.py
