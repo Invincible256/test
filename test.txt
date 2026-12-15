@@ -1,17 +1,3 @@
-cd /home/imitation/Pi-0.5/openpi
-echo "== 1. 实验室有没有改过 openpi"; git status --short | head -30; git log --oneline -5
-echo "== 2. 训练配置里出现过哪些数据集"; grep -n "repo_id" src/openpi/training/config.py | head -40
-echo "== 3. 有没有和 piper 相关的自定义代码"; grep -rli "piper" src examples scripts 2>/dev/null | head
-echo "== 4. 自带的转换示例"; ls examples/*/convert*.py
-echo "== 5. openpi 环境里的 lerobot 版本"; .venv/bin/python -c "import importlib.metadata as m; print(m.version('lerobot'))"
-echo "== 6. 机器上已有的 LeRobot 数据集"; echo "HF_LEROBOT_HOME=$HF_LEROBOT_HOME"; ls ~/.cache/huggingface/lerobot/* 2>/dev/null | head -30
-find /home/imitation -path "*/meta/info.json" -not -path "*/.venv/*" 2>/dev/null | head
-echo "== 7. 采集数据有多少"; find /home/imitation/clean_hmi/Data -name "*.hdf5" | wc -l; ls /home/imitation/clean_hmi/Data
-echo "== 8. 磁盘空间"; df -h /home
+python view_zarr.py 路径/replay_buffer.zarr
 
-/home/imitation/Pi-0.5/openpi/.venv/bin/python check_episode.py /home/imitation/clean_hmi/Data/20261210_205528/episode_003.hdf5
-
-import h5py, sys
-with h5py.File(sys.argv[1], "r") as f:
-    f.visititems(lambda name, obj: print(name, getattr(obj, "shape", ""), getattr(obj, "dtype", "")))
-    print("attrs:", dict(f.attrs))
+python view_zarr.py 路径/replay_buffer.zarr --episode 0 --fps 20
