@@ -18,3 +18,5 @@ cd ~/camera/data
 
 cd ~/camera/data
 /home/imitation/A2A/A2A_Flow_Matching/.venv/bin/python split_zarr.py
+
+python find_shaky_episodes.py /path/to/你的数据集.zarr
