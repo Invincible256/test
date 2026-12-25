@@ -20,3 +20,17 @@ cd ~/camera/data
 /home/imitation/A2A/A2A_Flow_Matching/.venv/bin/python split_zarr.py
 
 python find_shaky_episodes.py /path/to/你的数据集.zarr
+
+# ===== 只导出第 173-188 条为视频（编号是 zarr 内序号，从 0 开始） =====
+# 1) 进入 view_zarr.py 所在文件夹，Z 换成自己的数据集路径；以下命令在同一个终端里运行
+cd ~/camera/data
+PY=/home/imitation/A2A/A2A_Flow_Matching/.venv/bin/python
+Z=/换成你们的路径/200多条的数据集.zarr
+
+# 2) 核对 173-188 对应的原始文件名
+$PY -c "import zarr; s=zarr.open('$Z',mode='r')['meta/source_files'][:]; print('共',len(s),'条'); [print(i, s[i]) for i in range(173,189)]"
+
+# 3) 导出视频，保存在 videos_173_188/（选其他数据：改 seq 后面的两个数字）
+for i in $(seq 173 188); do
+  $PY view_zarr.py "$Z" --episode $i --fps 20 --out-dir videos_173_188
+done
